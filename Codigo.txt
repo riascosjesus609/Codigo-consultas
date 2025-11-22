@@ -1,0 +1,50 @@
+# Consultas básicas
+
+#insercion
+
+db["redsocial"].insertOne({usuario_id: "111", ultimo_acceso: "hoy", nombre:"Esteban Urbano", estado_cuenta:"suspendido"})
+
+#seleccion 
+
+db["redsocial"].find({nombre_usuario:"jesus esteban riascos"} )
+
+#actualizacion 
+
+db["redsocial"].updateOne({nombre:"jesus esteban riascos"}, {$set:{ultimo_acceso: "ayer"}})
+
+#Eliminacion de documentos
+
+db["redsocial"].deleteOne({_id:ObjectId("691f3cdabad180b26c4ef389")})
+
+#Consultas con filtros y operadores
+
+# Filtros Simples (Igualdad)
+
+db["redsocial"].find({estado_cuenta:"Activo"})
+
+# Operadores de Comparación
+# $gt (Mayor que) y $lte (Menor o igual que)
+
+db["redsocial"].find({Ususraio_id:{ $gt: 3, $lte: 50}})
+
+#Consultas de agregación para calcular estadísticas
+# Contar
+
+db["redsocial"].aggregate({$count: "redsocial"})
+
+#Sumar
+
+db["redsocial"].aggregate([  { $addFields: { total_de_cuentas_sin_uso: { $sum:[ "$cuentas_sin_utilizar", "$cuentas_olvidadas" ]}  } }])
+
+#Promediar
+
+db["redsocial"].aggregate([
+  {
+    $group: {
+      _id: null,
+      Promedio_cuentas_olvidadas: { $avg: "$cuentas_olvidadas" } 
+    }
+  }
+])
+
+
